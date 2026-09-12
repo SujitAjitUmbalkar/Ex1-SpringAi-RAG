@@ -1,3 +1,15 @@
 spring:
   application:
     name: learn-spring-ai
+
+  ai:
+    ollama:
+        base-url: http://localhost:11434
+        chat:
+          options:
+            model: qwen3:0.6b
+
+logging:
+  level:
+    org.springframework.ai:
+      chat.client: DEBUG
