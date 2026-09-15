@@ -5,49 +5,69 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.document.Document;
+import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 
+import javax.print.Doc;
+import java.util.List;
 import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
 public class AiService
 {
-    // ChatClient is injected by Spring.
-    // It is used to communicate with the configured AI model.
     private final ChatClient chatClient;
+    private final EmbeddingModel embeddingModel;
+    private final VectorStore vectorStore;
+
+    public float[] getEmbedding(String text)
+    {
+        return embeddingModel.embed(text);      // only embedds (manual) , not added in store
+    }
+
+    public void ingestDataToVectorStore()
+    {
+//        Document document = new Document(text);
+//        vectorStore.add(List.of(document));         // it internally uses embed method before adding documents in store
+
+        List<Document> movies = List.of(
+                new Document("A thief who steals corporate secrets through the use of dream-sharing technology.",
+                        Map.of("title", "Inception", "genre", "Sci-Fi", "year", 2010)),
+
+                new Document("A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+                        Map.of("title", "Interstellar", "genre", "Sci-Fi", "year", 2014)),
+
+                new Document("A poor yet passionate young man falls in love with a rich young woman, giving her a sense of freedom.",
+                        Map.of("title", "The Notebook", "genre", "Romance", "year", 2004))
+        );
+
+        vectorStore.add(movies);
+    }
 
     public String getJoke(String topic)
     {
-        // System prompt: defines how the AI should behave ,  and what kind of response we want.
         String systemPrompt = """
                 You are a sarcastic joker, you make poetic jokes in 4 lines.
                 You don't make jokes about politics.
                 Give a joke on the topic: {topic}
                 """;
 
-        // Creates a PromptTemplate so that we can replace placeholders such as {topic}.
         PromptTemplate promptTemplate = new PromptTemplate(systemPrompt);
 
-        // Replaces {topic} with the actual topic provided by the user.
         String renderedText = promptTemplate.render(Map.of("topic", topic));
 
-        // Send the rendered prompt to the AI model.
         var response = chatClient.prompt()
 
-                // Sets the user's prompt/message.
                 .user(renderedText)
 
-                // Adds an advisor that logs the AI request/response.
                 .advisors(new SimpleLoggerAdvisor())
 
-                // Sends the request to the AI model.
                 .call()
 
-                // Converts the AI's response into the Joke Java object.
                 .entity(Joke.class);
 
-        // Returns the generated joke as text.
         return response.text();
     }
 }

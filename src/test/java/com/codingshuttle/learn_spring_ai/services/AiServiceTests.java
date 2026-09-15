@@ -17,4 +17,21 @@ public class AiServiceTests
         System.out.println(jokes);
     }
 
+    @Test
+    public void testEmbeddings()
+    {
+        var embeddings = aiService.getEmbedding("convert it in vectors ");
+        System.out.println("length of embedded vectors "+ embeddings.length);
+        for (var e : embeddings)
+        {
+            System.out.print(e+ " ");
+        }
+    }
+
+    @Test
+    public void testStoreData()
+    {
+        aiService.ingestDataToVectorStore();
+    }
+
 }

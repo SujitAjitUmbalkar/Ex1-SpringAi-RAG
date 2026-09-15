@@ -4,10 +4,21 @@ spring:
 
   ai:
     ollama:
-        base-url: http://localhost:11434
-        chat:
-          options:
-            model: qwen3:0.6b
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen3:0.6b
+
+      embedding:
+        options:
+          model: nomic-embed-text # Ollama runs models locally.  It does not automatically provide an embedding model. Therefore, we need to download an embedding model separately.
+
+  vectorstore:
+    qdrant:
+      host: localhost
+      port: 6334
+      collection-name: vector-store
+      initialize-schema: true
 
 logging:
   level:
