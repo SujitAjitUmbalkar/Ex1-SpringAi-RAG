@@ -1,8 +1,11 @@
 package com.codingshuttle.learn_spring_ai.services;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.document.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.List;
 
 @SpringBootTest
 public class AiServiceTests
@@ -32,6 +35,17 @@ public class AiServiceTests
     public void testStoreData()
     {
         aiService.ingestDataToVectorStore();
+    }
+
+    @Test
+    public void testSimilaritySearch()
+    {
+       List<Document> similarities =  aiService.similaritySearch("thief");
+
+       for(Document d : similarities)
+       {
+           System.out.println(d);
+       }
     }
 
 }
