@@ -48,4 +48,11 @@ public class AiServiceTests
        }
     }
 
+    @Test
+    public void testAskAi()
+    {
+       String response = aiService.askAi("are you giving answers from your database or from my documents , let me know ");
+       System.out.println(response);
+    }
+
 }
