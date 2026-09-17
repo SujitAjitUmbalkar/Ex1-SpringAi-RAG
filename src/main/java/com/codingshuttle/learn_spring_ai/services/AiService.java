@@ -46,7 +46,7 @@ public class AiService
         );
 
         vectorStore.add(movies);
-        vectorStore.add(springAiDocs());
+//        vectorStore.add(springAiDocs());
     }
 
     public List<Document> similaritySearch(String text)
@@ -57,79 +57,6 @@ public class AiService
                         .topK(2)
                         .similarityThreshold(0.3)
                         .build()                                    );
-    }
-
-    public String askAi(String prompt)
-    {
-        // 1. Create a system prompt template containing rules + {context} placeholder.
-        String template = """
-        You are an AI assistant helping a developer.
-
-        Rules:
-        - Use ONLY the information provided in the context
-        - You MAY rephrase, summarize, and explain in natural language
-        - Do NOT introduce new concepts or facts
-        - If multiple context sections are relevant, combine them into a single explanation.
-        - If the answer is not present, say "i Don't Know"
-
-        Context:
-        {context}
-
-        Answer in a friendly, conversational tone.
-        """;
-
-        // 2. Search the VectorStore using the user's question to find relevant documents.
-        List<Document> documents = vectorStore.similaritySearch(
-                SearchRequest.builder()
-                        .query(prompt)
-                        .topK(2)
-                        .filterExpression("topic == 'ai' or topic == 'vectorstore'")
-                        .build()
-        );
-
-        // 3. Extract only the text from the retrieved Documents and combine it into one context string.
-        String context = documents.stream()
-                .map(Document::getText)
-                .collect(Collectors.joining("\n\n"));
-
-        // 4. Insert the retrieved context into the {context} placeholder of the system prompt.
-        PromptTemplate promptTemplate = new PromptTemplate(template);
-        String systemPrompt = promptTemplate.render(Map.of("context", context));
-
-        // 5. Send the system prompt containing context + the original user question to the LLM.
-        return chatClient.prompt()
-                .system(systemPrompt)
-                .user(prompt)
-                .advisors(new SimpleLoggerAdvisor())
-                .call()
-                .content();
-    }
-
-    public static List<Document> springAiDocs()             // dummy docs (not saving , returning)
-    {
-        return List.of(
-                new Document(
-                        "Spring AI provides abstractions like ChatClient, ChatModel, and EmbeddingModel to interact with LLMs.",
-                        Map.of("topic", "ai")
-                ),
-                new Document(
-                        "A VectorStore is used to persist embeddings and perform similarity search for retrieval augmented generation.",
-                        Map.of("topic", "vectorstore")
-                ),
-                new Document(
-                        "Retrieval Augmented Generation combines vector similarity search with prompt augmentation to reduce hallucinations.",
-                        Map.of("topic", "vectorstore")
-                ),
-                new Document(
-                        "PgVectorStore stores embeddings inside PostgreSQL using the pgvector extension.",
-                        Map.of("topic", "vectorstore")
-                ),
-                new Document(
-                        "ChatClient provides a fluent API to send prompts to language models like OpenAI or Ollama.",
-                        Map.of("topic", "ai")
-                )
-        );
-
     }
 
     public String getJoke(String topic)
