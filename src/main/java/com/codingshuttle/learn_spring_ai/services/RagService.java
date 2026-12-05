@@ -1,5 +1,8 @@
 package com.codingshuttle.learn_spring_ai.services;
 
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.core.io.Resource;
 import lombok.RequiredArgsConstructor;
@@ -25,9 +28,40 @@ public class RagService
     private final ChatClient chatClient;
     private final EmbeddingModel embeddingModel;
     private final VectorStore vectorStore;
+    private final ChatMemory chatMemory;
 
     @Value("classpath:06_Resilience4_J.pdf")
     Resource pdf;
+
+    public String askAiWithAdvisor(String prompt, String userId)
+    {
+        return chatClient.prompt()
+                .system("""
+                                    You are an AI assistant called Cody.
+                                    Greet people with your name,
+                                    and greet them by their name if you know their name.
+                                    """)
+                .user(prompt)
+                .advisors(
+                        advisor -> advisor
+                                .advisors(
+
+//                                        for long term memory
+                                        MessageChatMemoryAdvisor.builder(chatMemory)
+                                                        .build(),
+
+
+//                                        for long term memory
+                                        VectorStoreChatMemoryAdvisor
+                                                .builder(vectorStore)
+                                                .defaultTopK(4)
+                                                .build()
+                                )
+                                .param(ChatMemory.CONVERSATION_ID, userId)
+                )
+                .call()
+                .content();
+    }
 
     public String askAi(String prompt)
     {

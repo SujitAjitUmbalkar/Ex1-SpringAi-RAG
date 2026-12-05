@@ -21,4 +21,11 @@ public class RagServiceTests
     {
         ragService.askAi("tell major concepts of Resilience4J");
     }
+
+    @Test
+    public void testAskAiWithAdvisor()        // this should run only once , otherwise it will store again
+    {
+        String result = ragService.askAiWithAdvisor("capital of india is  ", "sujit@123");
+        System.out.println(result);
+    }
 }
