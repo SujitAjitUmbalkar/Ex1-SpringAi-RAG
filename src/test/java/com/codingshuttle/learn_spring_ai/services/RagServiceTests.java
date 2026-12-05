@@ -17,8 +17,18 @@ public class RagServiceTests
     }
 
     @Test
-    public void testAskAi()        // this should run only once , otherwise it will store again
+    public void testAskAi()
     {
         ragService.askAi("tell major concepts of Resilience4J");
+    }
+
+    @Test
+    public void testAskAiWithAdvisor()
+    {
+//        String result = ragService.askAiWithAdvisor("can you tell me capital of india And also  my name is Sujit  ", "sujit@123");
+//        String result = ragService.askAiWithAdvisor("do you know my name  ?  ", "sujit@123");
+        String result = ragService.askAiWithAdvisor("do you know my name  ?  ", "Tejas@123");
+
+        System.out.println(result);
     }
 }

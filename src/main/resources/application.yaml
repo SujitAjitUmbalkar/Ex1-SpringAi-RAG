@@ -1,3 +1,4 @@
+
 spring:
   application:
     name: learn-spring-ai
@@ -8,19 +9,17 @@ spring:
       chat:
         options:
           model: qwen3:0.6b
-
       embedding:
         options:
-          model: nomic-embed-text # Ollama runs models locally.  It does not automatically provide an embedding model. Therefore, we need to download an embedding model separately.
+          model: nomic-embed-text # # Ollama runs models locally.  It does not automatically provide an embedding model. Therefore, we need to download an embedding model separately.
 
-  vectorstore:
-    qdrant:
-      host: localhost
-      port: 6334
-      collection-name: vector-store
-      initialize-schema: true
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: vector-store
+        initialize-schema: true
 
 logging:
   level:
-    org.springframework.ai:
-      chat.client: DEBUG
+    org.springframework.ai.chat.client.advisor: DEBUG
