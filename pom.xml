@@ -75,13 +75,12 @@
             <scope>compile</scope>
         </dependency>
 
-<!--        for jdbc chat memory  / use can use mysql or postgres-->
+<!--        for jdbc chat memory  / use can use h2 or postgres-->
         <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
-
     </dependencies>
 
 

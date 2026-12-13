@@ -1,6 +1,7 @@
 package com.codingshuttle.learn_spring_ai.services;
 
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
@@ -55,8 +56,14 @@ public class RagService
                                                 .builder(vectorStore)
 //                                                .conversationId(userId)   this is removed in newer versions
                                                 .defaultTopK(4)
-                                                .build()
+                                                .build(),
 
+                                        QuestionAnswerAdvisor.builder(vectorStore)
+                                                .searchRequest(SearchRequest.builder()
+                                                        .filterExpression("file_name == '06_Resilience4_J.pdf'")
+                                                        .topK(4)
+                                                        .build())
+                                                .build()
 
                                 )
                 .param(ChatMemory.CONVERSATION_ID, userId)
