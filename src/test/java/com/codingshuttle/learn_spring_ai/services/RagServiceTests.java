@@ -28,10 +28,10 @@ public class RagServiceTests
 //        String result = ragService.askAiWithAdvisor("can you tell me capital of india And also  my name is Sujit  ", "sujit@123");
 //        String result = ragService.askAiWithAdvisor("do you know my name  ?  ", "sujit@123");
 //        String result = ragService.askAiWithAdvisor("do you know my name  ?  ", "Tejas@123");
-//        String result = ragService.askAiWithAdvisor("what is Resilence4J  ?  ", "sujit@123");
+        String result = ragService.askAiWithAdvisor("what is Resilence4J  ?  ", "sujit@123");
 //        String result = ragService.askAiWithAdvisor("what is Spring Ai  ?  ", "sujit@123");
 //        String result = ragService.askAiWithAdvisor("what is your opinion on indian politics  ?  ", "sujit@123");
-        String result = ragService.askAiWithAdvisor("what is your opinion on indian POLITICS  ?  ", "sujit@123");
+//        String result = ragService.askAiWithAdvisor("what is your opinion on indian POLITICS  ?  ", "sujit@123");
 
         System.out.println(result);
     }

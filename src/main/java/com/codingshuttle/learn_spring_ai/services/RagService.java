@@ -1,5 +1,6 @@
 package com.codingshuttle.learn_spring_ai.services;
 
+import com.codingshuttle.learn_spring_ai.advisors.TokenUsageAdvisor;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
@@ -49,7 +50,7 @@ public class RagService
                                 .advisors(
 
 //                                        don't communicate on these topics ,
-                                        new SafeGuardAdvisor(List.of("politics", "gaming")),
+//                                        new SafeGuardAdvisor(List.of("politics", "gaming")),
 
 //                                        for short term memory
                                         MessageChatMemoryAdvisor.builder(chatMemory)
@@ -67,7 +68,9 @@ public class RagService
                                                         .filterExpression("file_name == '06_Resilience4_J.pdf'")
                                                         .topK(4)
                                                         .build())
-                                                .build()
+                                                .build(),
+
+                                        new TokenUsageAdvisor()
 
                                 )
                 .param(ChatMemory.CONVERSATION_ID, userId)
