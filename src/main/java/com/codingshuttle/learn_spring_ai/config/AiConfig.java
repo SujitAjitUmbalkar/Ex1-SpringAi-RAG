@@ -15,7 +15,7 @@ public class AiConfig
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder)
     {
         return chatClientBuilder
-                .defaultAdvisors(new SimpleLoggerAdvisor()) // so this advisor will be used for all prompts
+                .defaultAdvisors(new SimpleLoggerAdvisor()) // so this advisor will be used for all prompts .
                 .build();
     }
 
