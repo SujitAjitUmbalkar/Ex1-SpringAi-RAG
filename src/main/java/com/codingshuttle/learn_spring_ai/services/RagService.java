@@ -1,6 +1,7 @@
 package com.codingshuttle.learn_spring_ai.services;
 
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
@@ -46,6 +47,9 @@ public class RagService
                 .advisors(
                         advisor -> advisor
                                 .advisors(
+
+//                                        don't communicate on these topics ,
+                                        new SafeGuardAdvisor(List.of("politics", "gaming")),
 
 //                                        for short term memory
                                         MessageChatMemoryAdvisor.builder(chatMemory)
